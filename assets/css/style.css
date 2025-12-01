@@ -1,0 +1,877 @@
+/* ==========================================================================
+   Gaya Dasar & Global
+   ========================================================================== */
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+header nav {
+    margin-top: 10px;
+}
+
+header nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+header nav a:hover, header nav a.active {
+    background-color: #555;
+    font-weight: bold;
+}
+
+main {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ==========================================================================
+   Notifikasi
+   ========================================================================== */
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    display: none; /* Disembunyikan secara default */
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification.success { background-color: #28a745; }
+.notification.error { background-color: #dc3545; }
+
+
+/* ==========================================================================
+   Gaya Halaman Kasir yang Lebih Baik
+   ========================================================================== */
+
+body {
+    background-color: #f4f7f6; /* Latar belakang yang lebih lembut */
+}
+
+.kasir-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Rasio kolom yang lebih seimbang */
+    gap: 30px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.produk-section, .transaksi-section {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #343a40;
+}
+
+/* --- Gaya Bar Pencarian --- */
+.search-bar {
+    position: relative;
+    width: 250px;
+}
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+}
+.search-bar input {
+    width: 100%;
+    padding: 10px 15px 10px 40px; /* Beri ruang untuk ikon */
+    border: 1px solid #ced4da;
+    border-radius: 25px; /* Membuatnya bulat */
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search-bar input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* --- Gaya Kartu Produk --- */
+#product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    overflow-y: auto;
+    max-height: 65vh; /* Batasi tinggi agar bisa scroll */
+}
+
+.product-card {
+    border: 1px solid #e9ecef;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-color: #007bff;
+}
+.product-card h4 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: #495057;
+}
+.product-card p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+.product-card .price {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #343a40;
+}
+.product-card .stock {
+    font-size: 0.8rem;
+}
+.product-card .stock.low { color: #dc3545; } /* Warna merah untuk stok rendah */
+.product-card .stock.medium { color: #ffc107; } /* Kuning untuk stok sedang */
+.product-card .stock.high { color: #28a745; } /* Hijau untuk stok banyak */
+
+.product-card button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 100%;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.product-card button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Gaya Keranjang & Transaksi --- */
+.transaksi-info {
+    margin-bottom: 20px;
+}
+.transaksi-info label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #495057;
+}
+.transaksi-info select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.cart-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+th, td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Kontrol Kuantitas (+ / -) */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.quantity-control button {
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: background-color 0.2s;
+}
+.quantity-control button:hover {
+    background-color: #dee2e6;
+}
+.quantity-control .quantity-value {
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-clear-cart {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    align-self: flex-end;
+    transition: background-color 0.3s;
+}
+.btn-clear-cart:hover {
+    background-color: #c82333;
+}
+
+.total-bayar {
+    text-align: right;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 2px solid #e9ecef;
+}
+.total-bayar h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #343a40;
+}
+
+.btn-primary {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+.btn-primary:hover {
+    background-color: #218838;
+}
+
+/* Responsif */
+@media (max-width: 992px) {
+    .kasir-container {
+        grid-template-columns: 1fr;
+    }
+    .search-bar {
+        width: 100%;
+        margin-top: 10px;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ==========================================================================
+   Halaman Manajemen (Stok & Pelanggan)
+   ========================================================================== */
+
+.management-container {
+    justify-content: center;
+}
+
+.management-container section {
+    max-width: 900px;
+    width: 100%;
+}
+
+.management-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.management-container button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.management-container button:hover {
+    background-color: #0056b3;
+}
+
+/* --- Gaya Form --- */
+.form-container {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.form-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box; /* Penting agar padding tidak menambah lebar */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    margin: 0;
+}
+
+.form-actions button[type="submit"] {
+    background-color: #28a745;
+}
+
+.form-actions button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+.form-actions button[type="button"] {
+    background-color: #6c757d;
+}
+
+.form-actions button[type="button"]:hover {
+    background-color: #5a6268;
+}
+
+/* --- Gaya Tabel Aksi --- */
+.actions {
+    white-space: nowrap; /* Mencegah tombol turun ke baris baru */
+}
+
+.actions button {
+    padding: 5px 10px;
+    font-size: 12px;
+    margin: 0 2px;
+}
+
+.actions button:first-of-type {
+    background-color: #ffc107;
+    color: black;
+}
+
+.actions button:first-of-type:hover {
+    background-color: #e0a800;
+}
+
+.actions button:last-of-type {
+    background-color: #dc3545;
+}
+
+.actions button:last-of-type:hover {
+    background-color: #c82333;
+}
+
+/* ==========================================================================
+   Gaya Modal Pembayaran
+   ========================================================================== */
+
+.modal {
+    display: none; /* Tersembunyi secara default */
+    position: fixed; /* Tetap di tempat saat di-scroll */
+    z-index: 1000; /* Berada di paling atas */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Aktifkan scroll jika perlu */
+    background-color: rgba(0,0,0,0.6); /* Latar belakang gelap dengan opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto; /* 10% dari atas dan tengah */
+    padding: 25px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s;
+}
+
+
+/* ==========================================================================
+   Gaya Opsi Pembayaran
+   ========================================================================== */
+
+.payment-method {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}
+
+.payment-method > div {
+    margin-top: 10px;
+}
+
+.payment-method input[type="radio"] {
+    margin-right: 5px;
+}
+
+.payment-method label {
+    margin-right: 20px;
+    font-weight: normal;
+}
+
+.payment-details-container {
+    display: none; /* Sembunyikan semua detail pembayaran secara default */
+}
+
+.payment-details-container.active {
+    display: block; /* Tampilkan yang aktif */
+}
+
+.qris-box {
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.qris-box img {
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+
+.qris-box p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+
+/* ==========================================================================
+   Gaya Halaman Login
+   ========================================================================== */
+body.login-page {
+    background-color: #007bff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.login-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+}
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.login-container .error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   Gaya Dashboard yang Lebih Baik
+   ========================================================================== */
+
+/* Gaya umum untuk halaman admin */
+body {
+    background-color: #f4f7f6; /* Latar belakang yang lebih lembut */
+}
+
+.dashboard-container {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    gap: 30px;
+}
+
+/* --- Gaya KPI Cards --- */
+.kpi-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.kpi-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+}
+
+/* Warna berbeda untuk setiap ikon */
+.kpi-card:nth-child(1) .kpi-icon { background-color: #28a745; } /* Hijau */
+.kpi-card:nth-child(2) .kpi-icon { background-color: #007bff; } /* Biru */
+.kpi-card:nth-child(3) .kpi-icon { background-color: #ffc107; color: #333; } /* Kuning */
+
+.kpi-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.kpi-info .kpi-value {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #343a40;
+}
+
+/* --- Gaya Chart Container --- */
+.chart-container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    
+    /* TAMBAHKAN INI: Berikan tinggi yang tetap untuk mencegah pemanjangan */
+    height: 400px; /* Anda bisa mengubah nilai ini (misal: 450px) */
+}
+
+.chart-container h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #343a40;
+    font-size: 1.5rem;
+}
+/* ==========================================================================
+   Gaya Halaman Riwayat
+   ========================================================================== */
+.riwayat-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.riwayat-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.table-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+.pagination-controls button {
+    padding: 8px 12px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+.pagination-controls button:disabled {
+    cursor: not-allowed;
+    background-color: #e9ecef;
+}
+
+@keyframes modalFadeIn {
+    from {opacity: 0; transform: translateY(-50px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #000;
+}
+
+.payment-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.payment-details .detail-row label {
+    font-weight: bold;
+}
+
+.payment-details .detail-row input {
+    text-align: right;
+    font-size: 1.2rem;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 60%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#btn-final-bayar {
+    background-color: #28a745;
+    color: white;
+}
+#btn-final-bayar:hover {
+    background-color: #218838;
+}
+
+.modal-actions .btn-cancel {
+    background-color: #6c757d;
+    color: white;
+}
+.modal-actions .btn-cancel:hover {
+    background-color: #5a6268;
+}
+
+/* ==========================================================================
+   Layout Kontainer untuk Dashboard & Kasir
+   ========================================================================== */
+.kasir-dashboard-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom */
+    gap: 30px;
+    max-width: 1600px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+#dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+#transaksi-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Responsif untuk layar lebih kecil */
+@media (max-width: 1200px) {
+    .kasir-dashboard-container {
+        grid-template-columns: 1fr; /* Menjadi satu kolom */
+    }
+}
+
+/* ==========================================================================
+   Layout untuk Halaman Terpisah
+   ========================================================================== */
+
+/* Layout khusus untuk halaman Dashboard */
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Layout khusus untuk halaman Kasir */
+.kasir-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Responsif untuk layar lebih kecil */
+@media (max-width: 992px) {
+    .kasir-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Desain Responsif
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    main.kasir-container {
+        flex-direction: column;
+    }
+    
+    .management-container section {
+        padding: 15px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    header {
+        padding: 1rem;
+    }
+
+    header nav a {
+        display: block;
+        margin: 5px 0;
+    }
+}
